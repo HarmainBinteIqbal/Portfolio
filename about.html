@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Lets the page show all letters and symbols correctly -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Short description shown in Google results -->
+    <meta name="description"
+        content="About Harmain-Binte-Iqbal: SEO, business development and web skills, and education.">
+    <!-- Text shown on the browser tab -->
+    <title>About Me | Harmain-Binte-Iqbal</title>
+    <!-- Loads our two fonts from Google -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+    <!-- Connects our CSS file -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="site-header">
+        <!-- Name that takes you back to Home -->
+        <a href="index.html" class="logo">Harmain-Binte-Iqbal</a>
+        <!-- Menu button, only seen on small screens -->
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <!-- Links to all pages -->
+        <nav aria-label="Main navigation">
+            <ul class="nav-links" id="nav-links">
+                <!-- aria-current marks the page we are on -->
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" aria-current="page">About</a></li>
+                <li><a href="career.html">Career</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== 1. INTRODUCTION: text on the left, picture on the right ===== -->
+        <section class="section page-intro">
+            <div>
+                <p class="small-title">About Me</p>
+                <h1>Meet Your Next Collaborator</h1>
+                <!-- Opening line, shown bigger -->
+                <p class="intro-lead">I help businesses grow their digital presence through SEO, AI search optimization,
+                    and modern web solutions.</p>
+                <p class="intro-text">I'm a Computer Science student at UMT Lahore who works across SEO, business
+                    development and web. I enjoy projects where all three come together.</p>
+            </div>
+            <!-- Your picture with a glowing circle behind it -->
+            <div class="hero-picture">
+                <img src="images/about.jpeg"
+                    alt="Cartoon of Harmain smiling with her arms crossed and headphones around her neck" width="420"
+                    height="420">
+            </div>
+        </section>
+
+        <!-- ===== 2. SKILLS IN SHORT ===== -->
+        <section class="section offer">
+            <p class="small-title">What I do</p>
+            <h2>What I Bring to the Table</h2>
+            <!-- Each div with class "card" is one skill -->
+            <div class="cards">
+                <div class="card">
+                    <!-- Icon: magnifying glass -->
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#F2708F"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="20" cy="20" r="14" />
+                        <path d="M31 31l12 12" />
+                        <path d="M13 24l5-5 4 3 6-8" stroke="#C4A3AE" />
+                    </svg>
+                    <h3>SEO, AEO &amp; GEO</h3>
+                    <p>I help brands show up on search engines and AI platforms. My work covers local, technical,
+                        on-page, off-page and e-commerce SEO.</p>
+                </div>
+                <div class="card">
+                    <!-- Icon: briefcase -->
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#F2708F"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="14" width="38" height="27" rx="4" />
+                        <path d="M17 14v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4" />
+                        <path d="M5 26h38M24 23v6" stroke="#C4A3AE" />
+                    </svg>
+                    <h3>Business Development &amp; Clients</h3>
+                    <p>I find leads, communicate with clients and build good working relationships, including with
+                        international clients.</p>
+                </div>
+                <div class="card">
+                    <!-- Icon: checklist -->
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#F2708F"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 11l4 4 6-8M6 25l4 4 6-8M6 39l4 4 6-8" />
+                        <path d="M24 11h18M24 25h18M24 39h18" stroke="#C4A3AE" />
+                    </svg>
+                    <h3>Projects &amp; Operations</h3>
+                    <p>I keep tasks, deadlines and communication organized, and I currently handle digital operations
+                        for a group of schools.</p>
+                </div>
+                <div class="card">
+                    <!-- Icon: envelope -->
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#F2708F"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="10" width="38" height="28" rx="4" />
+                        <path d="M7 14l17 13 17-13" stroke="#C4A3AE" />
+                    </svg>
+                    <h3>Social Media &amp; Email Marketing</h3>
+                    <p>I manage social media pages, schedule content and run email marketing campaigns.</p>
+                </div>
+                <div class="card">
+                    <!-- Icon: pencil -->
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#F2708F"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 7l9 9-24 24-11 2 2-11z" />
+                        <path d="M27 12l9 9M26 42h16" stroke="#C4A3AE" />
+                    </svg>
+                    <h3>Content Writing</h3>
+                    <p>I write blogs and website content that is clear, useful and written with SEO in mind.</p>
+                </div>
+                <div class="card">
+                    <!-- Icon: code brackets -->
+                    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#F2708F"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 13L4 24l11 11M33 13l11 11-11 11" />
+                        <path d="M28 8l-8 32" stroke="#C4A3AE" />
+                    </svg>
+                    <h3>Web &amp; Data</h3>
+                    <p>I build websites with WordPress, HTML, CSS and JavaScript, and use Python for data analysis and
+                        visualization.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 3. EDUCATION TIMELINE ===== -->
+        <section class="section journey">
+            <p class="small-title">Education</p>
+            <h2>My Journey</h2>
+            <!-- ol is an ordered list, used because the order matters -->
+            <ol class="timeline">
+                <li>
+                    <p class="years">2023 – Present</p>
+                    <h3>BS Computer Science</h3>
+                    <p>University of Management and Technology, Lahore. Graduating in 2027.</p>
+                </li>
+                <li>
+                    <p class="years">2020 – 2022</p>
+                    <h3>FSc Pre-Medical</h3>
+                    <p>Govt. Queen Mary Graduate College, Lahore</p>
+                </li>
+                <li>
+                    <p class="years">2020</p>
+                    <h3>Matriculation</h3>
+                    <p>Presentation Convent High School, Murree</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ===== 4. FRIENDLY INVITATION ===== -->
+        <section class="section invite">
+            <h2>Plot twist: your next project starts here.</h2>
+            <p>Got a website nobody can find, or an idea that needs a home? Tell me about it, and let's figure it out
+                together.</p>
+            <!-- Two buttons -->
+            <div class="invite-buttons">
+                <a href="contact.html" class="btn">Let's Talk</a>
+                <a href="projects.html" class="btn btn-outline">See My Work</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <!-- Column 1: your name -->
+            <div>
+                <p class="logo">Harmain-Binte-Iqbal</p>
+                <p>Thanks for stopping by!</p>
+            </div>
+            <!-- Column 2: ways to reach you -->
+            <div>
+                <h2>Get in touch</h2>
+                <ul>
+                    <li><a href="mailto:harmainreshileo@gmail.com">Email</a></li>
+                    <!-- target="_blank" opens the link in a new tab -->
+                    <li><a href="https://www.linkedin.com/in/harmain-binte-iqbal" target="_blank"
+                            rel="noopener">LinkedIn (new tab)</a></li>
+                    <!-- CHANGE THIS: put your own GitHub username -->
+                    <li><a href="https://github.com/HarmainBinteIqbal" target="_blank" rel="noopener">GitHub (new tab)</a>
+                    </li>
+                    <li><a href="contact.html">Contact form</a></li>
+                </ul>
+            </div>
+            <!-- Column 3: links to the main pages -->
+            <nav aria-label="Footer navigation">
+                <h2>Explore</h2>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Shows who owns this website -->
+        <p class="copyright">&copy; 2026 Harmain-Binte-Iqbal</p>
+    </footer>
+
+    <!-- Button that takes you back to the top -->
+    <button class="to-top" aria-label="Back to top">&uarr;</button>
+
+    <!-- Connects our JavaScript file -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

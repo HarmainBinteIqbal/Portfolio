@@ -1,0 +1,1514 @@
+/* ===== 1. BASICS ===== */
+
+/* Saves our colours so we can reuse them */
+:root {
+    --bg: #160B10;
+    --surface: #26131B;
+    --text: #F3E1E6;
+    --muted: #C4A3AE;
+    --accent: #F2708F;
+}
+
+/* Removes the browser's default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Makes scrolling smooth */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sets the colours and main font, and keeps the footer at the bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Manrope", sans-serif;
+    line-height: 1.6;
+}
+
+/* Lets the main part fill the empty space */
+main {
+    flex: 1;
+}
+
+/* Gives headings their own futuristic font */
+h1,
+h2,
+h3 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* Makes links pink */
+a {
+    color: var(--accent);
+}
+
+/* Removes the bullets from all lists */
+ul {
+    list-style: none;
+}
+
+/* Shows a pink outline for keyboard users */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* ===== 2. TOP BAR ===== */
+
+/* Name on the left, links on the right, and the bar stays visible */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--surface);
+}
+
+/* Styles your name in the top bar and footer */
+.logo {
+    color: var(--accent);
+    font-family: "Unbounded", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Puts the links in a row */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* Normal look of each link, with a smooth colour change */
+.nav-links a {
+    position: relative;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* Makes a hidden line under each link */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+/* Turns the link pink on hover and on the current page */
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: var(--accent);
+}
+
+/* Makes the line grow on hover and on the current page */
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* Menu button look, hidden on large screens */
+.menu-btn {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    padding: 8px 20px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+
+/* ===== 3. BUTTONS ===== */
+
+/* Main button look, with smooth changes */
+.btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+    text-decoration: none;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Second button: only a border, no fill */
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+/* Lifts the button and adds a glow on hover */
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(242, 112, 143, 0.4);
+}
+
+/* Shrinks the button a little when pressed */
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* The small circle that JavaScript adds on press */
+.ripple {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text);
+    pointer-events: none;
+    animation: ripple 0.7s ease-out forwards;
+}
+
+/* Makes the circle grow and fade away */
+@keyframes ripple {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.6;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(25);
+        opacity: 0;
+    }
+}
+
+
+/* ===== 4. ALL SECTIONS ===== */
+
+/* Same width and spacing for every section */
+.section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 24px;
+}
+
+/* Size of the section headings */
+.section h2 {
+    margin-bottom: 24px;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+/* Small pink text above headings */
+.small-title {
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* ===== 5. HERO ===== */
+
+/* Puts text on the left and the cartoon on the right */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+    align-items: center;
+}
+
+/* Makes the heading resize with the screen */
+.hero h1 {
+    margin-bottom: 16px;
+    font-size: clamp(1rem, 3.2vw, 2.5rem);
+}
+
+/* Puts your name on a new line and stops it from breaking */
+.name-line {
+    display: block;
+    white-space: nowrap;
+}
+
+/* Makes your name pink with a soft glow */
+.highlight {
+    color: var(--accent);
+    text-shadow: 0 0 32px rgba(242, 112, 143, 0.5);
+}
+
+/* Fun line below your name */
+.tagline {
+    color: var(--muted);
+    font-size: 1.25rem;
+}
+
+/* Puts the two buttons side by side */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+/* Makes the glowing circle behind your cartoon */
+.hero-picture {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 64px rgba(242, 112, 143, 0.35);
+    animation: float 5s ease-in-out infinite;
+}
+
+/* Fits your cartoon inside the circle */
+.hero-picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Moves the cartoon slowly up and down */
+@keyframes float {
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+
+/* ===== 6. ABOUT ===== */
+
+/* Keeps the lines short so they are easy to read */
+.about-text {
+    max-width: 800px;
+}
+
+/* Softer text with space between paragraphs */
+.about-text p {
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+/* Small heading above the labels */
+.tags-title {
+    margin: 32px 0 16px;
+    font-size: 0.9rem;
+}
+
+/* Puts the labels in rows */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Look of each label. --dot is the colour of its dot */
+.tags li {
+    --dot: #F2708F;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: var(--surface);
+    border: 1px solid var(--dot);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* Draws the small colourful dot */
+.tags li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--dot);
+    border-radius: 50%;
+}
+
+/* Gives the labels different colours that match the palette */
+.tags li:nth-child(4n + 2) {
+    --dot: #F5A48B;
+}
+
+.tags li:nth-child(4n + 3) {
+    --dot: #C99BE8;
+}
+
+.tags li:nth-child(4n + 4) {
+    --dot: #F0B8C8;
+}
+
+
+/* ===== 7. SKILLS ===== */
+
+/* Puts five tiles in each row */
+.skill-tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* Look of each tile: logo on top, name below */
+.skill-tiles li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 12px;
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-weight: 500;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Lifts the tile and makes it glow on hover */
+.skill-tiles li:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(242, 112, 143, 0.25);
+}
+
+/* Turns the dark WordPress logo white so we can see it */
+.light-logo {
+    filter: brightness(0) invert(1);
+}
+
+
+/* ===== 8. FOOTER ===== */
+
+/* Styles the bottom bar */
+.site-footer {
+    padding: 48px 24px 24px;
+    background: var(--surface);
+    color: var(--muted);
+}
+
+/* Puts the footer in three columns */
+.footer-columns {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+    max-width: 1152px;
+    margin: 0 auto 32px;
+}
+
+/* Small headings in the footer */
+.site-footer h2 {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+/* Space between footer links */
+.site-footer li {
+    margin-bottom: 8px;
+}
+
+/* Normal look of footer links */
+.site-footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* Turns footer links pink on hover */
+.site-footer a:hover {
+    color: var(--accent);
+}
+
+/* Centres the copyright line */
+.copyright {
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+
+/* ===== 9. BACK TO TOP ===== */
+
+/* Round button in the corner, hidden at first */
+.to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 1.25rem;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Shows the button after scrolling down */
+.to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Lifts the button and adds a glow on hover */
+.to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(242, 112, 143, 0.4);
+}
+
+
+/* ===== 10. TABLETS AND PHONES ===== */
+
+@media (max-width: 900px) {
+
+    /* Shows the menu button */
+    .menu-btn {
+        display: block;
+    }
+
+    /* Gives the links the full width */
+    .site-header nav {
+        width: 100%;
+    }
+
+    /* Hides the links until the menu opens */
+    .nav-links {
+        flex-direction: column;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+    }
+
+    /* Slides the links open */
+    .nav-links.open {
+        max-height: 500px;
+        padding: 16px 0 8px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Puts the cartoon below the text */
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(1rem, 5vw, 2.5rem);
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-picture {
+        max-width: 300px;
+    }
+
+    /* Shows three tiles in each row */
+    .skill-tiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    /* Shows two tiles in each row */
+    .skill-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    /* Puts the footer in one column */
+    .footer-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== 11. LESS MOVEMENT ===== */
+
+/* Turns off movement for people who prefer less */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+        animation-duration: 0.01s !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ===== 12. SECTION SHADES AND GLASS ===== */
+
+/* Lets each shade fill the full screen width, with the content still centred */
+.section {
+    max-width: none;
+    padding: 88px max(24px, calc((100% - 1152px) / 2));
+}
+
+/* Hero: dark background with a pink glow behind the cartoon */
+.hero {
+    background:
+        radial-gradient(circle at 80% 45%, rgba(242, 112, 143, 0.22), transparent 45%),
+        var(--bg);
+}
+
+/* About: lighter cherry shade with a soft glow on the left */
+.about {
+    background:
+        radial-gradient(circle at 0% 100%, rgba(242, 112, 143, 0.25), transparent 45%),
+        var(--surface);
+}
+
+/* Skills: dark background again, with a glow rising from the bottom */
+.skills {
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(242, 112, 143, 0.28), transparent 65%),
+        var(--bg);
+}
+
+/* Thin pink line between sections */
+.about,
+.skills,
+.site-footer {
+    border-top: 1px solid rgba(242, 112, 143, 0.35);
+}
+
+/* Dark glass card for the About text */
+.about-text {
+    max-width: none;
+    padding: 32px;
+    background: rgba(22, 11, 16, 0.55);
+    border: 1px solid rgba(243, 225, 230, 0.18);
+    border-radius: 24px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+/* Makes the About text lighter so it is easy to read on glass */
+.about-text p {
+    color: var(--text);
+}
+
+/* Removes the extra space after the last paragraph */
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Cherry glass for the skill tiles */
+.skill-tiles li {
+    background: rgba(38, 19, 27, 0.6);
+    border: 1px solid rgba(243, 225, 230, 0.18);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+/* Pink border and glow on hover */
+.skill-tiles li:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(242, 112, 143, 0.25);
+}
+
+/* Glass top bar: the page blurs behind it when you scroll */
+.site-header {
+    background: rgba(38, 19, 27, 0.8);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+/* Label colours: only pink, light and muted from our palette */
+.tags li {
+    background: var(--bg);
+}
+
+.tags li:nth-child(3n + 1) {
+    --dot: var(--accent);
+}
+
+.tags li:nth-child(3n + 2) {
+    --dot: var(--text);
+}
+
+.tags li:nth-child(3n + 3) {
+    --dot: var(--muted);
+}
+
+/* Changes purple and peach in our drawn icons to palette colours */
+.skill-tiles [fill="#C99BE8"] {
+    fill: var(--text);
+}
+
+.skill-tiles [fill="#F5A48B"] {
+    fill: var(--muted);
+}
+
+.skill-tiles [stroke="#C99BE8"] {
+    stroke: var(--text);
+}
+
+.skill-tiles [stroke="#F5A48B"] {
+    stroke: var(--muted);
+}
+
+
+/* Makes the opening line bigger and pink */
+.about-text .lead {
+    color: var(--accent);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* ===== 13. ABOUT PAGE ===== */
+
+/* 1. Introduction: dark background, picture on the right with a pink glow */
+.page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+    align-items: center;
+    background:
+        radial-gradient(circle at 80% 50%, rgba(242, 112, 143, 0.25), transparent 45%),
+        var(--bg);
+}
+
+/* Main heading of the page */
+.page-intro h1 {
+    margin-bottom: 24px;
+    font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+}
+
+/* Bigger opening line */
+.intro-lead {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+}
+
+/* Softer introduction text */
+.intro-text {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+/* 2. What I bring: lighter cherry background with a glow on the left */
+.offer {
+    background:
+        radial-gradient(circle at 0% 100%, rgba(242, 112, 143, 0.3), transparent 50%),
+        linear-gradient(rgba(242, 112, 143, 0.08), rgba(242, 112, 143, 0.08)),
+        var(--surface);
+}
+
+/* 3. My journey: darkest background, no glow */
+.journey {
+    background: var(--bg);
+}
+
+/* 4. Invitation: the pinkest section, to catch attention */
+.invite {
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(242, 112, 143, 0.35), transparent 70%),
+        linear-gradient(rgba(242, 112, 143, 0.25), rgba(242, 112, 143, 0.25)),
+        var(--surface);
+    text-align: center;
+}
+
+/* Pink line between sections */
+.offer,
+.journey,
+.invite {
+    border-top: 1px solid rgba(242, 112, 143, 0.5);
+}
+
+/* Puts three cards in each row */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Glass look of each card */
+.card {
+    padding: 28px;
+    background: rgba(22, 11, 16, 0.55);
+    border: 1px solid rgba(243, 225, 230, 0.18);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Lifts the card and makes it glow on hover */
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(242, 112, 143, 0.25);
+}
+
+/* Card heading */
+.card h3 {
+    margin: 16px 0 10px;
+    font-size: 1rem;
+}
+
+/* Softer card text */
+.card p {
+    color: var(--muted);
+}
+
+/* Draws the long pink line of the timeline */
+.timeline {
+    margin-left: 8px;
+    border-left: 2px solid rgba(242, 112, 143, 0.35);
+    list-style: none;
+}
+
+/* Space around each step */
+.timeline li {
+    position: relative;
+    padding: 0 0 40px 32px;
+}
+
+/* Removes the space after the last step */
+.timeline li:last-child {
+    padding-bottom: 0;
+}
+
+/* Draws the glowing dot of each step */
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 16px rgba(242, 112, 143, 0.7);
+}
+
+/* Heading of each step */
+.timeline h3 {
+    margin: 4px 0;
+    font-size: 1.05rem;
+}
+
+/* Softer text of each step */
+.timeline p {
+    color: var(--muted);
+}
+
+/* Makes the years pink */
+.timeline .years {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Keeps the invitation text short and centred */
+.invite p {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.15rem;
+}
+
+/* Puts the two buttons side by side */
+.invite-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+/* Dark background so the button text is easy to read on the glow */
+.invite .btn-outline {
+    background: var(--bg);
+}
+
+/* Tablets: picture below the text, two cards in each row */
+@media (max-width: 900px) {
+    .page-intro {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones: one card in each row */
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ===== 14. SKILLS PAGE ===== */
+
+/* Bigger, rounded square frame so all the icons in the picture can be seen */
+.square-picture {
+    max-width: 480px;
+}
+
+/* Gives the frame and the picture the same round corners */
+.square-picture,
+.square-picture img {
+    border-radius: 32px;
+}
+
+/* Puts the two label explanations below each other */
+.level-guide {
+    display: grid;
+    gap: 14px;
+    margin-top: 28px;
+    color: var(--muted);
+}
+
+/* Small space between the label and its text */
+.level-guide .level {
+    margin-right: 8px;
+}
+
+/* Solid pink label for "Experienced" */
+.level {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Outlined label for "Growing" */
+.level-growing {
+    background: transparent;
+    color: var(--accent);
+}
+
+/* Puts the icon on the left and the label on the right */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Smaller skill labels inside the cards */
+.card .tags {
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* Size of each small label */
+.card .tags li {
+    padding: 4px 12px;
+    font-size: 0.8rem;
+}
+
+/* Hides the dot when a label already has a logo */
+.tags .with-logo::before {
+    display: none;
+}
+
+/* Smaller picture on tablets and phones */
+@media (max-width: 900px) {
+    .square-picture {
+        max-width: 400px;
+    }
+}
+
+/* ===== 15. CONTACT PAGE ===== */
+
+/* Dark background with a pink glow behind the form */
+.contact {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(242, 112, 143, 0.25), transparent 60%),
+        var(--bg);
+    text-align: center;
+}
+
+/* Main heading of the page */
+.contact h1 {
+    margin-bottom: 20px;
+    font-size: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+/* Puts each part of the heading on its own line */
+.line {
+    display: block;
+}
+
+/* Glass form in the middle, with two columns */
+.contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 720px;
+    margin: 40px auto 0;
+    padding: 36px;
+    background: rgba(38, 19, 27, 0.7);
+    border: 1px solid rgba(243, 225, 230, 0.18);
+    border-radius: 24px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    text-align: left;
+}
+
+/* Makes a part of the form use both columns */
+.field-wide {
+    grid-column: 1 / -1;
+}
+
+/* Text above each box */
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+/* Look of all the boxes */
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    border: 1px solid var(--muted);
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Lets people make the message box taller, but not wider */
+.field textarea {
+    resize: vertical;
+}
+
+/* Pink border and glow on the box you are typing in */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(242, 112, 143, 0.35);
+}
+
+/* Thicker pink border when something is wrong */
+.field [aria-invalid="true"] {
+    border: 2px solid var(--accent);
+}
+
+/* Error message below a box */
+.error {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+/* Space above the error, only when there is one */
+.error:not(:empty) {
+    margin-top: 6px;
+}
+
+/* Small privacy note */
+.form-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Makes the send button use our font and show a hand */
+#send-btn {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Result message, hidden while it is empty */
+.form-status:not(:empty) {
+    padding: 14px 18px;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+}
+
+/* Lets a long email address break onto a new line */
+.card a {
+    overflow-wrap: anywhere;
+}
+
+/* Phones: one column */
+@media (max-width: 600px) {
+    .contact-form {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px 18px;
+    }
+}
+
+
+/* ===== 16. RESUME PAGE ===== */
+
+/* Introduction: dark background with a pink glow at the top, text in the centre */
+.resume-intro {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(242, 112, 143, 0.28), transparent 65%),
+        var(--bg);
+    text-align: center;
+}
+
+/* Main heading of the page */
+.resume-intro h1 {
+    margin-bottom: 16px;
+    font-size: clamp(1.4rem, 3.6vw, 2.6rem);
+}
+
+/* Puts the two buttons in the centre */
+.resume-intro .hero-buttons {
+    justify-content: center;
+}
+
+/* Keeps the summary card in the middle */
+.resume-summary {
+    max-width: 850px;
+    margin: 48px auto 0;
+}
+
+/* Puts two cards in each row */
+.two-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Space above the link inside a card */
+.card-link {
+    display: inline-block;
+    margin-top: 18px;
+}
+
+/* Phones: one card in each row */
+@media (max-width: 600px) {
+    .two-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Shows your resume in the middle with a pink glow */
+.resume-view {
+    display: block;
+    max-width: 800px;
+    margin: 56px auto 0;
+    scroll-margin-top: 100px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 56px rgba(242, 112, 143, 0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Lifts the resume and makes the glow stronger on hover */
+.resume-view:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 72px rgba(242, 112, 143, 0.55);
+}
+
+/* Makes the resume fit every screen */
+.resume-view img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* ===== 17. CAREER PAGE ===== */
+
+/* Introduction: dark background with a pink glow at the bottom, text in the centre */
+.career-intro {
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(242, 112, 143, 0.28), transparent 65%),
+        var(--bg);
+    text-align: center;
+}
+
+/* Main heading of the page */
+.career-intro h1 {
+    margin-bottom: 20px;
+    font-size: clamp(1.05rem, 3.6vw, 2.6rem);
+}
+
+/* Space between the year and its label */
+.years .level {
+    margin-left: 8px;
+}
+
+/* Makes "Learning from" and "Done when" lighter */
+.timeline strong {
+    color: var(--text);
+}
+
+/* Space between the reference links */
+.references li {
+    margin-bottom: 12px;
+}
+
+
+/* ===== 18. PROJECTS PAGE ===== */
+
+/* Introduction: dark background with a pink glow at the top, text in the centre */
+.projects-intro {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(242, 112, 143, 0.28), transparent 65%),
+        var(--bg);
+    text-align: center;
+}
+
+/* Main heading of the page */
+.projects-intro h1 {
+    margin-bottom: 20px;
+    font-size: clamp(1rem, 3.4vw, 2.5rem);
+}
+
+/* Puts the filter buttons in a row */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 36px 0 28px;
+}
+
+/* Normal look of a filter button */
+.filter-btn {
+    padding: 10px 22px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+/* Lifts the button on hover */
+.filter-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+/* Pink look for the chosen filter */
+.filter-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+/* Keeps the search box small and in the middle */
+.project-search {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* Softer example text in the search box */
+.project-search input::placeholder {
+    color: var(--muted);
+}
+
+/* Text that shows the number of projects */
+.filter-result {
+    margin-top: 16px;
+    color: var(--muted);
+}
+
+/* Picture area at the top of each project card */
+.project-picture {
+    display: grid;
+    place-items: center;
+    height: 150px;
+    margin-bottom: 20px;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(242, 112, 143, 0.3), transparent 65%),
+        var(--bg);
+    border-radius: 14px;
+}
+
+/* Puts each link on its own line */
+.project .card-link {
+    display: block;
+    margin-top: 14px;
+}
+
+/* A single card should not be too wide */
+.one-card {
+    grid-template-columns: minmax(0, 640px);
+}
+
+/* Puts four tiles in each row */
+.four-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 0;
+}
+
+/* Hides anything that JavaScript marks as hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* Phones and tablets: two tiles in each row */
+@media (max-width: 900px) {
+    .four-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones: one card in each row */
+@media (max-width: 600px) {
+    .one-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+
+/* ===== 20. PROJECT CARD BUTTONS ===== */
+
+/* Stacks the parts of a project card from top to bottom */
+.project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Keeps the picture area as wide as the card */
+.project-picture {
+    width: 100%;
+}
+
+/* Keeps the buttons at the bottom, so all cards line up */
+.project-buttons {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+/* Puts the button text in the centre */
+.project-buttons .btn {
+    padding: 12px 16px;
+    text-align: center;
+}
+
+
+/* ===== 21. 404 PAGE ===== */
+
+/* Dark background with a pink glow, everything in the centre */
+.not-found {
+    background:
+        radial-gradient(circle at 50% 40%, rgba(242, 112, 143, 0.28), transparent 55%),
+        var(--bg);
+    text-align: center;
+}
+
+/* Very big glowing number */
+.big-number {
+    color: var(--accent);
+    font-family: "Unbounded", sans-serif;
+    font-size: clamp(5rem, 22vw, 13rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-shadow: 0 0 64px rgba(242, 112, 143, 0.5);
+}
+
+/* Heading below the number */
+.not-found h1 {
+    margin: 16px 0;
+    font-size: clamp(1.25rem, 3.4vw, 2.25rem);
+}
+
+
+/* ===== 22. JOURNAL PAGE ===== */
+
+/* Puts the entries below each other, in the middle of the page */
+.entries {
+    display: grid;
+    gap: 32px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Pink date */
+.entry .years {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Title of each entry */
+.entry h2 {
+    margin: 14px 0 8px;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+/* Small headings inside an entry */
+.entry h3 {
+    margin: 20px 0 6px;
+    font-size: 0.9rem;
+}
+
+/* Dark box that shows a piece of code */
+.entry pre {
+    margin-top: 14px;
+    padding: 16px;
+    overflow-x: auto;
+    background: var(--bg);
+    border-radius: 12px;
+}
+
+
+/* ===== 19. CASE STUDY PAGES ===== */
+
+/* Introduction: dark background with a pink glow on the right */
+.case-intro {
+    background:
+        radial-gradient(circle at 90% 30%, rgba(242, 112, 143, 0.28), transparent 50%),
+        var(--bg);
+}
+
+/* Space below the "Back to all projects" link */
+.case-intro .small-title {
+    margin-top: 28px;
+}
+
+/* Main heading of the page */
+.case-intro h1 {
+    margin-bottom: 16px;
+    font-size: clamp(1.5rem, 5vw, 3.25rem);
+}
+
+/* Keeps the opening line short */
+.case-intro .intro-lead {
+    max-width: 750px;
+}
+
+/* Puts four quick facts in a row */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 36px 0;
+}
+
+/* Pink line on the left of each fact */
+.facts div {
+    padding-left: 16px;
+    border-left: 2px solid var(--accent);
+}
+
+/* Small name of each fact */
+.facts dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Detail of each fact */
+.facts dd {
+    font-weight: 700;
+}
+
+/* Puts four steps in a row and starts counting */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    list-style: none;
+    counter-reset: step;
+}
+
+/* Pink line above each step */
+.steps li {
+    padding-top: 20px;
+    border-top: 2px solid var(--accent);
+    counter-increment: step;
+}
+
+/* Writes the step number: 1, 2, 3, 4 */
+.steps li::before {
+    content: counter(step);
+    color: var(--accent);
+    font-family: "Unbounded", sans-serif;
+    font-size: 2rem;
+}
+
+/* Heading of each step */
+.steps h3 {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+/* Softer text of each step */
+.steps p {
+    color: var(--muted);
+}
+
+/* Space between the points */
+.check-list li {
+    margin-bottom: 10px;
+    color: var(--muted);
+}
+
+/* Adds a pink tick before each point */
+.check-list li::before {
+    content: "\2713";
+    margin-right: 12px;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Tablets: two in each row */
+@media (max-width: 900px) {
+
+    .facts,
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones: one step in each row */
+@media (max-width: 600px) {
+    .steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Small note explaining the skill labels on the Skills page */
+.level-note {
+    margin-bottom: 28px;
+    color: var(--muted);
+}

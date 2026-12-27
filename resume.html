@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Lets the page show all letters and symbols correctly -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Short description shown in Google results -->
+    <meta name="description"
+        content="Resume of Harmain-Binte-Iqbal: work experience, education, key skills and a PDF download.">
+    <!-- Text shown on the browser tab -->
+    <title>Resume | Harmain-Binte-Iqbal</title>
+    <!-- Loads our two fonts from Google -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+    <!-- Connects our CSS file -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="site-header">
+        <!-- Name that takes you back to Home -->
+        <a href="index.html" class="logo">Harmain-Binte-Iqbal</a>
+        <!-- Menu button, only seen on small screens -->
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <!-- Links to all pages -->
+        <nav aria-label="Main navigation">
+            <ul class="nav-links" id="nav-links">
+                <!-- aria-current marks the page we are on -->
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="career.html">Career</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="resume.html" aria-current="page">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== 1. HEADING, BUTTONS AND RESUME ===== -->
+        <section class="section resume-intro">
+            <p class="small-title">My Resume</p>
+            <h1>The Short Version of My Story</h1>
+            <p class="intro-lead">One page. No fluff. Everything you need to know.</p>
+            <div class="hero-buttons">
+                <!-- Scrolls down to the resume on this page -->
+                <a href="#resume-view" class="btn">View Resume</a>
+                <!-- "download" saves the PDF -->
+                <a href="files/Harmain-Binte-Iqbal-Resume.pdf" class="btn btn-outline" download>Download PDF</a>
+            </div>
+            <!-- Your resume, shown on the page. Clicking it opens the PDF in a new tab -->
+            <a href="files/Harmain-Binte-Iqbal-Resume.pdf" class="resume-view" id="resume-view" target="_blank"
+                rel="noopener">
+                <img src="images/resume.jpeg" alt="One-page resume of Harmain-Binte-Iqbal. Opens the PDF in a new tab."
+                    width="1240" height="1754">
+            </a>
+        </section>
+
+        <!-- ===== 2. WORK EXPERIENCE ===== -->
+        <section class="section offer">
+            <p class="small-title">Experience</p>
+            <h2>Where I've Worked</h2>
+            <!-- ol is an ordered list: current work comes first -->
+            <ol class="timeline">
+                <li>
+                    <p class="years">2026 – Present</p>
+                    <h3>Digital Operations Specialist</h3>
+                    <p>Concept Group of Schools and Academies</p>
+                    <p>IT operations and operations management</p>
+                </li>
+                <li>
+                    <p class="years">2024 – Present</p>
+                    <h3>Freelance SEO Specialist &amp; Content Writer</h3>
+                    <p>International Clients</p>
+                    <p>SEO, blog and content writing, social media management</p>
+                </li>
+                <li>
+                    <p class="years">2026</p>
+                    <h3>SEO Specialist &amp; Email Marketing Manager</h3>
+                    <p>Turbo Freight Dispatch LLC</p>
+                    <p>Local, technical, on-page, off-page and e-commerce SEO, and email marketing</p>
+                </li>
+                <li>
+                    <p class="years">2024 – 2025</p>
+                    <h3>SEO Specialist, Content Writer &amp; Project Manager</h3>
+                    <p>Quicksol LLC</p>
+                    <p>SEO, blog and content writing, client and project management, social media, logo design</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ===== 3. EDUCATION AND SKILLS ===== -->
+        <section class="section journey">
+            <p class="small-title">At a glance</p>
+            <h2>Education &amp; Key Skills</h2>
+            <div class="cards two-cards">
+                <div class="card">
+                    <h3>BS Computer Science</h3>
+                    <p>University of Management and Technology, Lahore. Graduating in 2027.</p>
+                    <a href="about.html" class="card-link">See my full education</a>
+                </div>
+                <div class="card">
+                    <h3>Key Skills</h3>
+                    <ul class="tags">
+                        <li>SEO, AEO &amp; GEO</li>
+                        <li>Client Communication</li>
+                        <li>Project Management</li>
+                        <li>Content Writing</li>
+                        <li>Email Marketing</li>
+                        <li>WordPress</li>
+                    </ul>
+                    <a href="skills.html" class="card-link">See all my skills</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 4. FRIENDLY INVITATION ===== -->
+        <section class="section invite">
+            <h2>Like what you see?</h2>
+            <p>Keep a copy of my resume, or send me a message and let's talk.</p>
+            <!-- Two buttons -->
+            <div class="invite-buttons">
+                <a href="contact.html" class="btn">Let's Talk</a>
+                <a href="files/Harmain-Binte-Iqbal-Resume.pdf" class="btn btn-outline" download>Download Resume</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <!-- Column 1: your name -->
+            <div>
+                <p class="logo">Harmain-Binte-Iqbal</p>
+                <p>Thanks for stopping by!</p>
+            </div>
+            <!-- Column 2: ways to reach you -->
+            <div>
+                <h2>Get in touch</h2>
+                <ul>
+                    <li><a href="mailto:harmainreshileo@gmail.com">Email</a></li>
+                    <!-- target="_blank" opens the link in a new tab -->
+                    <li><a href="https://www.linkedin.com/in/harmain-binte-iqbal" target="_blank"
+                            rel="noopener">LinkedIn (new tab)</a></li>
+                    <!-- CHANGE THIS: put your own GitHub username -->
+                    <li><a href="https://github.com/HarmainBinteIqbal" target="_blank" rel="noopener">GitHub (new tab)</a>
+                    </li>
+                    <li><a href="contact.html">Contact form</a></li>
+                </ul>
+            </div>
+            <!-- Column 3: links to the main pages -->
+            <nav aria-label="Footer navigation">
+                <h2>Explore</h2>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Shows who owns this website -->
+        <p class="copyright">&copy; 2026 Harmain-Binte-Iqbal</p>
+    </footer>
+
+    <!-- Button that takes you back to the top -->
+    <button class="to-top" aria-label="Back to top">&uarr;</button>
+
+    <!-- Connects our JavaScript file -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
